@@ -2,6 +2,21 @@
 
 Part of [mesh2cad](../README.md). `mesh2cad` converts a mesh, prints a fidelity report, lists parameters in a script it wrote, or edits one of those parameters and rebuilds the solid. `mesh2cad --version` prints the version.
 
+A typical first run is:
+
+```
+mesh2cad convert plate.stl --cadquery plate.py
+mesh2cad edit plate.py --set hole_grid_1_d=8 --in-place -o plate.step
+```
+
+The first command writes `plate.py`. Diameters, thicknesses, and positions are names at the top of the file. A four-hole grid is `hole_grid_1_d`. The second sets that diameter to 8 mm, rewrites the script, and writes `plate.step`. Every other byte of the file stays as it was.
+
+`mesh2cad edit bracket.py --set base_x=+2` adds 2 mm to the current length. A leading `+` or `-` is a change from the current number, not how you set a negative value. `mesh2cad params bracket.py` prints each name, its value, and the unit when there is one.
+
+A STEP file on its own is `mesh2cad convert part.stl -o part.step`. Add `--report report.md` for the numbers: Hausdorff and RMS deviation, volume error, face types, and the method (`exact`, `faceted-hybrid`, or `faceted`). Open that STEP file in FreeCAD, Fusion, Onshape, or another CAD tool and select a face.
+
+If the part is outside what a script can express, or the rebuilt solid misses the check, the script is not written and the command exits with code 2. The reason is printed. The same convert can write `.scad` and `.FCMacro`.
+
 Input meshes are STL, OBJ, or PLY. Open the STEP file in FreeCAD, Fusion, Onshape, or any other CAD tool. When the fit is exact, the faces are planes, cylinders, and fillets you can select and dimension. `report.md` says how close the result is to the mesh. When a fit is bad, STEP output falls back to a faceted solid instead of guessing.
 
 ## convert
