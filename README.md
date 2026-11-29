@@ -21,7 +21,7 @@ A STEP file is the solid. When the fit is exact, a hole is one cylindrical face,
 
 Four printer parts, with the STEP files and the generated scripts, are in the [example gallery](https://huggingface.co/spaces/mesh2cad/mesh2cad).
 
-Hackaday wrote about it: [Mesh2Cad Automates Re-Modelling](https://hackaday.com/2026/11/19/mesh2cad-automates-re-modelling/). More in [Press](docs/press/).
+Hackaday wrote about it: [Mesh2Cad Automates Re-Modelling](https://hackaday.com/2026/11/19/mesh2cad-automates-re-modelling/). More in [Press](docs/press/README.md).
 
 ## Install
 
@@ -73,20 +73,32 @@ The tools are `convert`, `analyze`, `report`, `to_cadquery`, `to_openscad`, `to_
 
 ## Docs
 
-- [Install: extras, OpenSCAD and FreeCAD](docs/install.md)
-- [CLI reference: every command and flag](docs/cli.md)
-- [CadQuery scripts: parameters and the check](docs/cadquery.md)
+**Getting started**
+
+- [Install](docs/install.md)
+- [CLI reference](docs/cli.md)
+- [MCP server](docs/mcp.md)
+
+**Scripts**
+
+- [CadQuery scripts](docs/cadquery.md)
 - [OpenSCAD scripts](docs/openscad.md)
 - [FreeCAD macros](docs/freecad.md)
-- [Editing a parameter: `params` and `edit`](docs/parameters.md)
-- [MCP server: tools and arguments](docs/mcp.md)
-- [How it works: the fitting pipeline](docs/how-it-works.md)
-- [Limits: what is fitted and what is refused](docs/limits.md)
-- [Benchmarks: synthetic noise tests](docs/benchmarks.md)
-- [Real parts: Prusa printer parts](docs/real-parts.md)
-- [Development: tests and demo images](docs/development.md)
+- [Editing a parameter](docs/parameters.md)
+
+**How it works**
+
+- [How it works](docs/how-it-works.md)
+- [Limits](docs/limits.md)
+- [Benchmarks](docs/benchmarks.md)
+- [Real parts](docs/real-parts.md)
+
+**Project**
+
+- [Development](docs/development.md)
 - [Changelog](CHANGELOG.md)
-- [Project site with an overview and FAQ](https://emirmrkaljevic.github.io/mesh2cad/)
+- [Press](docs/press/README.md)
+- [Project site](https://emirmrkaljevic.github.io/mesh2cad/)
 
 A mesh that converts badly can go in a [GitHub issue](https://github.com/emirmrkaljevic/mesh2cad/issues/new/choose). There is a template for an STL that fails.
 
