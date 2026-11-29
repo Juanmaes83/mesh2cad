@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.33.0 - 2026-11-29
 
 - CI runs faster.
 - The OpenSCAD self-check waits 300 s. On one CI runner the filleted-box boss was killed at the old 120 s limit while other renders were running. Locally that script rendered in 49 s.
