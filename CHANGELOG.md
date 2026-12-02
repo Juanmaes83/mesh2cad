@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.35.0 - 2026-12-02
 
 - Parametric CadQuery, OpenSCAD, and FreeCAD export write a straight round boss on a flat vertical side wall of a single Z extrusion. The names are `boss_N_d`, `boss_N_h`, `boss_N_z`, the position along the wall (`boss_N_y` when the axis is X, `boss_N_x` when it is Y), and `boss_N_dir` (1 along +X, -1 along -X, 2 along +Y, -2 along -Y). The circle has to lie inside the wall. CadQuery and FreeCAD fuse `makeCylinder` from that wall. OpenSCAD rotates a `cylinder` onto the same axis. `mesh2cad edit`, `mesh2cad params`, and the MCP tools `list_params` / `edit_params` list and edit those numbers. `boss_N_d` or `boss_N_h` at or below 0 is refused. `boss_N_dir` other than -2, -1, 1, or 2 is refused. A direction that does not match the in-wall coordinate is refused. An edit that pushes the circle out of the wall is refused. Nothing is written in those cases.
 - A plain rectangle with a side boss stays the box script. An Ø8 circle on a 6 mm wall does not fit, and stays refused. A wall that is not perpendicular to X or Y stays refused. A hole along the boss axis stays refused with "a hole along a side boss is not supported yet".
